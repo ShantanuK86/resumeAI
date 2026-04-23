@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div id="content" style="width: 800px; height: 1000px; background: white; color: black; border: 1px solid black;">
+        <h1>Test Content</h1>
+        <p>This is a test block to see if html2pdf renders correctly when placed inside the DOM but z-indexed away.</p>
+    </div>
+    <button id="btn" onclick="run()">Download</button>
+    <script>
+      function run() {
+        const originalElement = document.getElementById('content');
+        const clone = originalElement.cloneNode(true);
+        clone.id = 'export-clone';
+        clone.style.position = 'absolute';
+        clone.style.top = '0';
+        clone.style.left = '0';
+        clone.style.width = '800px';
+        clone.style.zIndex = '-9999';
+
+        document.body.appendChild(clone);
+        var opt = {
+          margin: 0.5,
+          filename: 'Test.pdf',
+          html2canvas: { scale: 1, useCORS: true, windowWidth: 800 },
+          jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(clone).save().then(() => document.body.removeChild(clone));
+      }
+    </script>
+</body>
+</html>
